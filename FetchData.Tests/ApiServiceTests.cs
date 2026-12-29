@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http;
 using System.Text;
@@ -23,22 +24,41 @@ public class ApiServiceTests
         Assert.Null(provider.GetService<IApiService<IUnrelatedApi>>());
     }
 
-    [Fact]
-    public async Task Initiated_UsesHostSnakeCaseSerializationAndCustomHandler()
+    [Theory]
+    [InlineData("en-US", "en-US")]
+    [InlineData("", null)]
+    public async Task Initiated_BuildsConfiguredClient(string cultureName, string? expectedAcceptLanguage)
     {
-        var handler = new RecordingHandler();
-        var services = new ServiceCollection();
-        services.AddSingleton(handler);
-        services.AddApiServices(CreateConfiguration(typeof(RecordingHandler)));
+        var originalCulture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = string.IsNullOrEmpty(cultureName)
+            ? CultureInfo.InvariantCulture
+            : CultureInfo.GetCultureInfo(cultureName);
 
-        using var provider = services.BuildServiceProvider();
-        var service = provider.GetRequiredService<IApiService<ITestUserApi>>();
+        try
+        {
+            var handler = new RecordingHandler();
+            var services = new ServiceCollection();
+            services.AddSingleton(handler);
+            services.AddApiServices(CreateConfiguration(typeof(RecordingHandler)));
 
-        var user = await service.Initiated.GetUser("ada");
+            using var provider = services.BuildServiceProvider();
+            var service = provider.GetRequiredService<IApiService<ITestUserApi>>();
 
-        Assert.Equal("Ada Lovelace", user.DisplayName);
-        Assert.NotNull(handler.Request);
-        Assert.Equal("https://example.test/users/ada", handler.Request.RequestUri?.ToString());
+            var user = await service.Initiated.GetUser("ada");
+
+            Assert.Equal("Ada Lovelace", user.DisplayName);
+            Assert.NotNull(handler.Request);
+            Assert.Equal("https://example.test/users/ada", handler.Request.RequestUri?.ToString());
+
+            if (expectedAcceptLanguage is null)
+                Assert.Empty(handler.Request.Headers.AcceptLanguage);
+            else
+                Assert.Contains(handler.Request.Headers.AcceptLanguage, header => header.Value == expectedAcceptLanguage);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
     }
 
     private static ApiServiceConfiguration CreateConfiguration(Type? handler = null) => new()

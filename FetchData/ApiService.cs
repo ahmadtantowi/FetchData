@@ -68,8 +68,9 @@ namespace FetchData
                 Timeout = TimeSpan.FromSeconds(ApiConfig.Timeout)
             };
 
-            if (client.DefaultRequestHeaders.AcceptLanguage.Count == 0)
-                client.DefaultRequestHeaders.AcceptLanguage.Add(new StringWithQualityHeaderValue(Thread.CurrentThread.CurrentCulture.Name));
+            var cultureName = Thread.CurrentThread.CurrentCulture.Name;
+            if (client.DefaultRequestHeaders.AcceptLanguage.Count == 0 && !string.IsNullOrEmpty(cultureName))
+                client.DefaultRequestHeaders.AcceptLanguage.Add(new StringWithQualityHeaderValue(cultureName));
 
             return _refitSettings is null
                 ? RestService.For<T>(client)
