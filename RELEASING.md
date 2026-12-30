@@ -15,7 +15,7 @@ Releases use GitHub Actions and [NuGet Trusted Publishing](https://learn.microso
 
 ## Publish a release
 
-1. Update `PackageVersion` in `FetchData/FetchData.csproj` through a reviewed pull request. Merge it into `master`.
+1. Update `PackageVersion` in `FetchData/FetchData.csproj` and move the release notes in `CHANGELOG.md` from `Unreleased` to the new version through a reviewed pull request. Merge it into `master`.
 2. Create and push a matching tag:
 
    ```bash
