@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - Characterization tests covering configuration defaults, snake-case JSON naming, API service discovery, client creation, custom handlers, deserialization, and culture handling.
@@ -64,7 +66,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Custom `DelegatingHandler` support.
 - Default `Accept-Language` header based on the current culture.
 
-[Unreleased]: https://github.com/ahmadtantowi/FetchData/compare/0.1.2...master
+[Unreleased]: https://github.com/ahmadtantowi/FetchData/compare/0.2.0...master
+[0.2.0]: https://github.com/ahmadtantowi/FetchData/releases/tag/0.2.0
 [0.1.2]: https://github.com/ahmadtantowi/FetchData/releases/tag/0.1.2
 [0.1.1]: https://github.com/ahmadtantowi/FetchData/releases/tag/0.1.1
 [0.1.0]: https://github.com/ahmadtantowi/FetchData/releases/tag/0.1.0
