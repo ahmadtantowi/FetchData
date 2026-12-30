@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FetchData.Sample.Shared", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FetchData.Sample.Console", "FetchData.Sample.Console\FetchData.Sample.Console.csproj", "{4B75CF56-AE6D-41C0-A0FC-F3A13B87F9FF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FetchData.Tests", "FetchData.Tests\FetchData.Tests.csproj", "{B7EDD50E-912F-4DE3-9D74-98487F118D77}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -58,5 +60,17 @@ Global
 		{4B75CF56-AE6D-41C0-A0FC-F3A13B87F9FF}.Release|x64.Build.0 = Release|Any CPU
 		{4B75CF56-AE6D-41C0-A0FC-F3A13B87F9FF}.Release|x86.ActiveCfg = Release|Any CPU
 		{4B75CF56-AE6D-41C0-A0FC-F3A13B87F9FF}.Release|x86.Build.0 = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|x64.Build.0 = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Debug|x86.Build.0 = Debug|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|x64.ActiveCfg = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|x64.Build.0 = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|x86.ActiveCfg = Release|Any CPU
+		{B7EDD50E-912F-4DE3-9D74-98487F118D77}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
