@@ -10,7 +10,7 @@
             "request": "launch",
             "preLaunchTask": "build-sample-console",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/FetchData.Sample.Console/bin/Debug/net6.0/FetchData.Sample.Console.dll",
+            "program": "${workspaceFolder}/FetchData.Sample.Console/bin/Debug/net10.0/FetchData.Sample.Console.dll",
             "args": [],
             "cwd": "${workspaceFolder}/FetchData.Sample.Console",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
